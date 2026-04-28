@@ -9,6 +9,12 @@ export function SyntaxTreeView({ tree }: Props) {
   const layout = useMemo(() => buildLayout(tree), [tree]);
   const width = Math.max(880, layout.leafCount * 120);
   const height = Math.max(360, (layout.depth + 1) * 110);
+  const internalNodes = new Set(layout.edges.map((edge) => edge.from.id));
+  const sentencePreview = layout.nodes
+    .filter((node) => !internalNodes.has(node.id))
+    .sort((a, b) => a.x - b.x)
+    .map((node) => node.name)
+    .join(" ");
 
   return (
     <div className="rounded-3xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
@@ -31,11 +37,20 @@ export function SyntaxTreeView({ tree }: Props) {
 
           {layout.nodes.map((node) => (
             <g key={node.id}>
+              <rect
+                x={node.x - getNodeWidth(node.name) / 2}
+                y={node.y - 20}
+                rx={10}
+                width={getNodeWidth(node.name)}
+                height={28}
+                fill={internalNodes.has(node.id) ? "#f8fafc" : "#dbeafe"}
+                opacity={0.95}
+              />
               <text
                 x={node.x}
                 y={node.y}
                 textAnchor="middle"
-                className="fill-slate-900 text-[14px] font-semibold dark:fill-slate-100"
+                className="fill-slate-900 text-[13px] font-semibold"
               >
                 {node.name}
               </text>
@@ -43,6 +58,9 @@ export function SyntaxTreeView({ tree }: Props) {
           ))}
         </svg>
       </div>
+      <p className="mt-2 rounded-xl bg-slate-100 px-3 py-2 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+        {sentencePreview}
+      </p>
     </div>
   );
 }
@@ -119,4 +137,8 @@ function buildLayout(root: SyntaxTreeNode): LayoutResult {
 
   walk(root, 0);
   return { nodes, edges, leafCount: Math.max(leafIndex, 1), depth: maxDepth };
+}
+
+function getNodeWidth(name: string): number {
+  return Math.max(34, name.length * 9 + 18);
 }

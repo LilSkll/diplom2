@@ -78,12 +78,10 @@ function App() {
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-600 dark:text-cyan-300">
                 Comparative Linguistics Studio
               </p>
-              <h1 className="mt-2 text-3xl font-bold md:text-4xl">
-                NeuroLingo: Syntax & Grammar Intelligence
-              </h1>
+              <h1 className="mt-2 text-3xl font-bold md:text-4xl">Neural Linguistics Demo</h1>
               <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
-                A complete pipeline for translation, grammar diagnostics, and phrase-structure
-                syntax trees across four languages.
+                Grammar analysis, syntax comparison, translation panel, and AI insights in a
+                single elegant workflow.
               </p>
             </div>
             <ThemeToggle darkMode={darkMode} onToggle={() => setDarkMode((x) => !x)} />
