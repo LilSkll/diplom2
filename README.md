@@ -1,29 +1,22 @@
-# NeuroLingo Platform
+# NeuroLingo Rebuild
 
-Production-ready web platform for comparative analysis of grammar, syntax, and translation across:
+Redesigned comparative linguistics app with a new UX/UI and rebuilt syntax-tree experience.
 
-- English
-- Spanish
-- German
-- Russian
+## What This Version Includes
 
-## Stack
+- Modern UI with clean cards, responsive layout, and dark mode.
+- Reworked sentence analysis flow with presets and clearer output tabs.
+- Custom SVG constituency-tree renderer (no external tree widget dependency).
+- GPT-driven translation, grammar analysis, POS breakdown, and cross-language comparison.
+- Secure server-side OpenAI integration via environment variables.
 
-- Frontend: `React + Vite + TypeScript + TailwindCSS + Framer Motion + react-d3-tree`
-- Backend: `Node.js + Express` (stateless proxy to OpenAI)
-- No database used
+## Tech Stack
 
-## Features
+- Frontend: `React + Vite + TypeScript + TailwindCSS + Framer Motion`
+- API for deploy: `Vercel Serverless Function` (`api/analyze.js`)
+- Local API server (optional): `Node.js + Express` (`server/`)
 
-- Input panel with source/target language selectors
-- Real GPT translation and grammar analysis
-- Syntax tree tab with JSON-to-tree rendering
-- Comparison mode for 4 languages
-- Dark/Light mode toggle
-- Copy result and export JSON
-- API key stored in browser `localStorage` only
-
-## Run locally
+## Local Run
 
 ```bash
 npm install
@@ -32,14 +25,12 @@ npm install --prefix server
 npm run dev
 ```
 
-Apps:
-
 - Frontend: `http://localhost:5173`
-- Backend: `http://localhost:8787`
+- Local backend: `http://localhost:8787`
 
-## Configuration
+## Environment Variables
 
-Optional backend env in `server/.env`:
+### Local (`server/.env`, optional for local backend)
 
 ```env
 PORT=8787
@@ -48,15 +39,15 @@ OPENAI_API_KEY=sk-...
 OPENAI_MODEL=gpt-4.1-mini
 ```
 
-The OpenAI API key is read on the server from `OPENAI_API_KEY`.
+### Vercel (Project Settings -> Environment Variables)
 
-## Deploy to Vercel
+- `OPENAI_API_KEY` (required)
+- `OPENAI_MODEL` (optional, default: `gpt-4.1-mini`)
+- `VITE_API_BASE_URL` (optional; leave empty for same-domain `/api`)
 
-Set these Environment Variables in your Vercel project:
+## Vercel Deployment Notes
 
-- `OPENAI_API_KEY` = your OpenAI key
-- `OPENAI_MODEL` = `gpt-4.1-mini` (optional)
-- `VITE_API_BASE_URL` = leave empty to use same-domain `/api`
-
-After setting variables, run Redeploy. The app sends analysis requests to `/api/analyze`,
-and syntax tree generation works through the same endpoint.
+- `vercel.json` is already configured for this project.
+- Static frontend output is published from `client/dist`.
+- API calls are served by `/api/analyze`.
+- SPA rewrite excludes `/api/*`, so frontend routes and API routes both work.
