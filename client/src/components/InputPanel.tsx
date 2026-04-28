@@ -30,10 +30,10 @@ export function InputPanel({
   ];
 
   return (
-    <section className="rounded-3xl border border-white/70 bg-white/90 p-6 shadow-lg shadow-slate-300/30 backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/75 dark:shadow-slate-950/50">
-      <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Sentence Studio</h2>
+    <section className="rounded-[26px] border border-white/70 bg-white/90 p-6 shadow-lg shadow-slate-300/30 backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/75 dark:shadow-slate-950/50">
+      <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Input Workspace</h2>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-        Enter any sentence and run GPT-based comparative analysis.
+        Configure languages, enter text, and run a full linguistic pipeline.
       </p>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -83,7 +83,7 @@ export function InputPanel({
             key={preset}
             type="button"
             onClick={() => onTextChange(preset)}
-            className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs text-slate-700 transition hover:-translate-y-0.5 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             Example {index + 1}
           </button>

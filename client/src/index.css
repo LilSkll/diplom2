@@ -21,7 +21,7 @@ body,
 
 body {
   min-height: 100vh;
-  background: #f1f5f9;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 45%, #f8fafc 100%);
 }
 
 * {
@@ -40,4 +40,9 @@ body {
 
 .dark ::-webkit-scrollbar-thumb {
   background: #475569;
+}
+
+::selection {
+  background: #bfdbfe;
+  color: #0f172a;
 }

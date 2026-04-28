@@ -21,8 +21,8 @@ export function OutputTabs({ result }: Props) {
   }
 
   return (
-    <section className="rounded-3xl border border-white/70 bg-white/90 p-5 shadow-lg shadow-slate-300/30 backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/75 dark:shadow-slate-950/50">
-      <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Analysis Result</h2>
+    <section className="rounded-[26px] border border-white/70 bg-white/90 p-5 shadow-lg shadow-slate-300/30 backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/75 dark:shadow-slate-950/50">
+      <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Analysis Console</h2>
       <div className="mt-4 flex flex-wrap gap-2 rounded-2xl bg-slate-100 p-1 dark:bg-slate-800/80">
         {(["translation", "grammar", "syntax"] as const).map((id) => (
           <button
@@ -121,16 +121,16 @@ export function OutputTabs({ result }: Props) {
                 <h3 className="mb-2 text-sm font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-300">
                   Parts of Speech
                 </h3>
-              <ul className="grid gap-2 md:grid-cols-2">
-                {result.grammarAnalysis.partsOfSpeech.map((part) => (
-                  <li
-                    key={`${part.token}-${part.pos}`}
-                    className="rounded-2xl border border-slate-200 bg-white p-3 text-sm dark:border-slate-700 dark:bg-slate-800"
-                  >
-                    <strong>{part.token}</strong> ({part.pos}) - {part.explanation}
-                  </li>
-                ))}
-              </ul>
+                <ul className="grid gap-2 md:grid-cols-2">
+                  {result.grammarAnalysis.partsOfSpeech.map((part) => (
+                    <li
+                      key={`${part.token}-${part.pos}`}
+                      className="rounded-2xl border border-slate-200 bg-white p-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                    >
+                      <strong>{part.token}</strong> ({part.pos}) - {part.explanation}
+                    </li>
+                  ))}
+                </ul>
               </section>
             </div>
           ) : null}

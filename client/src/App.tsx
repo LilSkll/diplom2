@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Brain, GitCompareArrows, Languages, Sparkles } from "lucide-react";
 import { ComparisonPanel } from "./components/ComparisonPanel";
 import { InputPanel } from "./components/InputPanel";
 import { OutputTabs } from "./components/OutputTabs";
@@ -70,35 +71,29 @@ function App() {
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900 transition-colors dark:bg-slate-950 dark:text-white">
-      <div className="pointer-events-none absolute inset-0 -z-0 bg-[radial-gradient(circle_at_10%_0%,_#bfdbfe_0%,_transparent_35%),radial-gradient(circle_at_90%_0%,_#a7f3d0_0%,_transparent_25%)] dark:bg-[radial-gradient(circle_at_10%_0%,_#1d4ed8_0%,_transparent_25%),radial-gradient(circle_at_90%_0%,_#064e3b_0%,_transparent_22%)]" />
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-8 md:px-6">
-        <header className="rounded-3xl border border-white/70 bg-white/90 p-6 shadow-lg shadow-slate-300/40 backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/75 dark:shadow-slate-950/50">
+      <div className="pointer-events-none absolute inset-0 -z-0 bg-[radial-gradient(circle_at_10%_0%,_#c7d2fe_0%,_transparent_32%),radial-gradient(circle_at_90%_8%,_#99f6e4_0%,_transparent_22%),radial-gradient(circle_at_30%_85%,_#e0e7ff_0%,_transparent_26%)] dark:bg-[radial-gradient(circle_at_10%_0%,_#1d4ed8_0%,_transparent_28%),radial-gradient(circle_at_90%_8%,_#0f766e_0%,_transparent_20%),radial-gradient(circle_at_30%_85%,_#1e1b4b_0%,_transparent_22%)]" />
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8 md:px-6">
+        <header className="overflow-hidden rounded-[28px] border border-white/70 bg-white/90 p-6 shadow-xl shadow-slate-300/40 backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/75 dark:shadow-slate-950/60">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-600 dark:text-cyan-300">
-                Comparative Linguistics Studio
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600 dark:text-cyan-300">
+                Linguistic Intelligence Platform
               </p>
-              <h1 className="mt-2 text-3xl font-bold md:text-4xl">Neural Linguistics Demo</h1>
-              <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
-                Grammar analysis, syntax comparison, translation panel, and AI insights in a
-                single elegant workflow.
+              <h1 className="mt-2 text-3xl font-bold leading-tight md:text-5xl">
+                Neural Linguistics Studio
+              </h1>
+              <p className="mt-4 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+                Production-grade analyzer for translation quality, grammar diagnostics, and
+                constituency syntax trees with language-to-language structural insights.
               </p>
             </div>
             <ThemeToggle darkMode={darkMode} onToggle={() => setDarkMode((x) => !x)} />
           </div>
-          <div className="mt-5 grid gap-3 text-sm md:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800">
-              <p className="font-semibold">Server-secured key</p>
-              <p className="mt-1 text-slate-600 dark:text-slate-300">OpenAI key only in Vercel env.</p>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800">
-              <p className="font-semibold">Textbook syntax trees</p>
-              <p className="mt-1 text-slate-600 dark:text-slate-300">Hierarchical constituent view.</p>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800">
-              <p className="font-semibold">Deployment-ready</p>
-              <p className="mt-1 text-slate-600 dark:text-slate-300">Vercel + GitHub compatible setup.</p>
-            </div>
+          <div className="mt-6 grid gap-3 text-sm md:grid-cols-4">
+            <FeatureBadge icon={<Sparkles size={16} />} title="AI Insights" note="Cross-language interpretation" />
+            <FeatureBadge icon={<Brain size={16} />} title="Grammar Intelligence" note="POS + key rule extraction" />
+            <FeatureBadge icon={<Languages size={16} />} title="4 Languages" note="EN / ES / DE / RU comparison" />
+            <FeatureBadge icon={<GitCompareArrows size={16} />} title="Deploy-ready" note="Vercel API-first architecture" />
           </div>
         </header>
 
@@ -124,7 +119,7 @@ function App() {
             <OutputTabs result={result} />
             <ComparisonPanel result={result} />
 
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 onClick={copyResult}
                 disabled={!result}
@@ -145,6 +140,26 @@ function App() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function FeatureBadge({
+  icon,
+  title,
+  note,
+}: {
+  icon: ReactNode;
+  title: string;
+  note: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-slate-200/80 bg-white/75 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/85">
+      <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
+        {icon}
+        <p className="text-sm font-semibold">{title}</p>
+      </div>
+      <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{note}</p>
     </div>
   );
 }

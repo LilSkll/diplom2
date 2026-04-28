@@ -12,7 +12,7 @@ export function ComparisonPanel({ result }: Props) {
   }
 
   return (
-    <section className="rounded-3xl border border-white/70 bg-white/90 p-5 shadow-lg shadow-slate-300/30 backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/75 dark:shadow-slate-950/50">
+    <section className="rounded-[26px] border border-white/70 bg-white/90 p-5 shadow-lg shadow-slate-300/30 backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/75 dark:shadow-slate-950/50">
       <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
         Translation Comparison Panel
       </h2>
@@ -30,7 +30,7 @@ export function ComparisonPanel({ result }: Props) {
                 {lang.slice(0, 2).toUpperCase()}
               </span>
             </div>
-            <p className="mt-1 text-sm text-slate-800 dark:text-slate-100">
+            <p className="mt-1 text-sm leading-relaxed text-slate-800 dark:text-slate-100">
               {result.translationsByLanguage[lang]}
             </p>
           </article>
